@@ -80,7 +80,7 @@ services.forEach((service, index) => {
 });
 
 const legal = {
-  privacy: ["Política de Privacidade", "A política definitiva será disponibilizada antes do lançamento. Nesta demonstração, o formulário não envia nem armazena as informações preenchidas. Ao escolher o WhatsApp, você abre uma conversa diretamente no aplicativo."],
+  privacy: ["Política de Privacidade", "A política definitiva será disponibilizada antes do lançamento. Ao escolher o WhatsApp, você abre uma conversa diretamente no aplicativo."],
   terms: ["Termos de Serviço", "Os termos definitivos serão disponibilizados antes do lançamento. Escopo, valores, prazos e condições de cada projeto serão informados na proposta comercial."]
 };
 
@@ -114,16 +114,6 @@ document.addEventListener("keydown", (event) => {
 });
 document.addEventListener("click", (event) => {
   if (!event.target.closest("#navigation, .menu-toggle")) closeMenu();
-});
-
-const quote = document.querySelector("#quote");
-const formStatus = quote.querySelector(".form-status");
-quote.addEventListener("submit", (event) => {
-  event.preventDefault();
-  formStatus.textContent = "Demonstração concluída. Para receber uma proposta, converse com a PILAR pelo WhatsApp.";
-});
-quote.addEventListener("input", () => {
-  formStatus.textContent = "";
 });
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
