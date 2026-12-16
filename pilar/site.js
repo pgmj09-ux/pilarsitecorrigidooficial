@@ -1,7 +1,7 @@
 const whatsappMessage = "Olá, PILAR! Gostaria de conversar sobre um projeto para meu negócio.";
 
 function whatsappLink(message) {
-  return "https://wa.me/5561996230414?text=" + encodeURIComponent(message);
+  return "https://wa.me/5561991025786?text=" + encodeURIComponent(message);
 }
 
 document.querySelectorAll("[data-whatsapp]").forEach((link) => {
@@ -214,3 +214,61 @@ new IntersectionObserver(([entry]) => {
 }).observe(document.querySelector(".difference"));
 document.addEventListener("visibilitychange", syncWave);
 reducedMotion.addEventListener("change", syncWave);
+
+const processIntro = document.querySelector(".process-intro");
+const stats = document.querySelector(".stats");
+const localVideo = document.querySelector(".local-video");
+
+function countStatistic(element) {
+  const finalText = element.textContent;
+  const target = Number(finalText.replace(",", "."));
+  const formatter = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  let start;
+
+  function frame(time) {
+    start ??= time;
+    const progress = Math.min((time - start) / 1150, 1);
+    if (progress === 1 || reducedMotion.matches) {
+      element.textContent = finalText;
+      return;
+    }
+    element.textContent = formatter.format(target * (1 - (1 - progress) ** 3));
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+}
+
+if (!reducedMotion.matches) processIntro.classList.add("waiting");
+
+const sectionObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    if (target === processIntro) {
+      target.classList.remove("waiting");
+      if (!reducedMotion.matches) target.classList.add("entered");
+    } else if (!reducedMotion.matches) {
+      target.querySelectorAll(".stat-value").forEach(countStatistic);
+    }
+    observer.unobserve(target);
+  });
+}, { threshold: 0.12 });
+sectionObserver.observe(processIntro);
+sectionObserver.observe(stats);
+
+let localVideoVisible = false;
+function syncLocalVideo() {
+  if (reducedMotion.matches || !localVideoVisible || document.hidden || localVideo.ended) {
+    localVideo.pause();
+    return;
+  }
+  if (!localVideo.hasAttribute("src")) localVideo.src = localVideo.dataset.src;
+  localVideo.play().catch(() => {});
+}
+
+new IntersectionObserver(([entry]) => {
+  localVideoVisible = entry.isIntersecting;
+  syncLocalVideo();
+}).observe(localVideo);
+document.addEventListener("visibilitychange", syncLocalVideo);
+reducedMotion.addEventListener("change", syncLocalVideo);
