@@ -84,14 +84,11 @@ nav > a { color: #e7ede2; text-decoration: none; font-size: .89rem; font-weight:
 .purpose-end div { font-size: .78rem; color: var(--muted); }
 
 .portfolio { background: #e9eee4; }
-.portfolio-intro { margin-top: 16px; color: var(--muted); }
-.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 34px; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 32px; }
 .portfolio-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "quote image"; align-items: center; gap: clamp(10px, 1.4vw, 20px); padding: clamp(12px, 1.4vw, 20px); border: 1px solid var(--line); border-radius: 14px; background: #fcfdf8; }
-.portfolio-card figure { grid-area: image; width: min(100%, 224px); justify-self: center; margin: 0; }
-.portfolio-card img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--line); }
-.portfolio-card figcaption { margin-top: 12px; }
-.portfolio-card h3 { font-size: 1.05rem; }
-.portfolio-card figcaption span, .portfolio-quote footer span { display: block; color: var(--muted); font-size: .78rem; }
+.portfolio-card figure { grid-area: image; width: min(100%, 144px); justify-self: center; margin: 0; }
+.portfolio-card img { display: block; width: 100%; max-width: 144px; max-height: 96px; height: auto; object-fit: contain; border-radius: 9px; border: 1px solid var(--line); }
+.portfolio-quote footer span { display: block; color: var(--muted); font-size: .78rem; }
 .portfolio-quote { grid-area: quote; margin: 0; padding-inline-start: 10px; border-inline-start: 2px solid #a6b99d; font-size: clamp(.8rem, 1.1vw, .94rem); line-height: 1.45; overflow-wrap: anywhere; }
 .portfolio-quote footer { margin-top: 14px; font-size: .87rem; }
 @media (max-width: 760px) {
