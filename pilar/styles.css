@@ -44,7 +44,7 @@ button, a { touch-action: manipulation; }
   .button.outline:hover { background: #ffffff21; }
   .button.dark:hover { background: #35543c; }
   nav > a:not(.button):hover, .footer a:hover, .text-button:hover { text-decoration: underline; text-underline-offset: .24em; }
-  .service-card:hover { border-color: #93a982; }
+
 }
 
 .header { position: sticky; inset-block-start: 0; z-index: 4; color: #f9fbf5; background: #101911; padding-top: env(safe-area-inset-top); }
@@ -83,15 +83,31 @@ nav > a { color: #e7ede2; text-decoration: none; font-size: .89rem; font-weight:
 .purpose-end p { font-weight: 700; }
 .purpose-end div { font-size: .78rem; color: var(--muted); }
 
-.services { background: #e9eee4; }
-.service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 50px; }
-.service-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 270px; border-radius: 15px; padding: clamp(17px, 2.3vw, 30px); background: #fcfdf8; border: 1px solid #d5dfd0; }
-.service-icon { display: grid; place-items: center; width: 49px; height: 49px; margin-bottom: 25px; border-radius: 10px; color: var(--accent); background: #e8f1dc; }
-.service-icon svg { width: 24px; height: 24px; }
-.service-card h3 { font-size: 1.25rem; margin-bottom: 9px; }
-.service-card p { color: var(--muted); font-size: .92rem; line-height: 1.5; margin-bottom: 18px; }
-.service-card button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: auto; color: var(--ink); border: 0; background: transparent; padding: 0; font-size: .9rem; font-weight: 800; }
-.service-card button span { color: var(--accent); font-size: 1.2rem; }
+.portfolio { background: #e9eee4; }
+.portfolio-intro { margin-top: 16px; color: var(--muted); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 34px; }
+.portfolio-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 2vw, 26px); padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: 18px; background: #fcfdf8; }
+.portfolio-card figure, .portfolio-quote { margin: 0; }
+.portfolio-card img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--line); }
+.portfolio-card figcaption { margin-top: 12px; }
+.portfolio-card h3 { font-size: 1.05rem; }
+.portfolio-card figcaption span, .portfolio-quote footer span { display: block; color: var(--muted); font-size: .78rem; }
+.portfolio-quote { padding-inline-start: 14px; border-inline-start: 2px solid #a6b99d; font-size: .94rem; overflow-wrap: anywhere; }
+.portfolio-quote footer { margin-top: 14px; font-size: .87rem; }
+@media (max-width: 1050px) {
+  .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 550px) {
+  .portfolio-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-card.entered .portfolio-quote { animation: portfolio-enter 620ms var(--ease-out) both; }
+}
+@keyframes portfolio-enter {
+  from { opacity: .35; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 .difference, .local { color: #fff; background: var(--dark); }
 .difference { position: relative; isolation: isolate; overflow: hidden; background: #19271b; }
 .wave { position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 87% 0%, #537450, transparent 57%), radial-gradient(ellipse at 60% 125%, #3e633f, transparent 58%); }
@@ -163,7 +179,6 @@ dialog::backdrop { background: #101a13aa; }
 }
 
 @media (max-width: 1000px) {
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 760px) {
@@ -188,8 +203,6 @@ dialog::backdrop { background: #101a13aa; }
   .stats > div + div { padding-inline-start: 10px; }
 }
 @media (max-width: 460px) {
-  .service-grid { grid-template-columns: 1fr; }
-  .service-card { min-height: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
   .hero h1 { font-size: clamp(2.55rem, 10.9vw, 3.1rem); }

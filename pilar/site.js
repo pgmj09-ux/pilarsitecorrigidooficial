@@ -8,33 +8,6 @@ document.querySelectorAll("[data-whatsapp]").forEach((link) => {
   link.href = whatsappLink(whatsappMessage);
 });
 
-const services = [
-  {
-    title: "Criação de sites",
-    summary: "Sites exclusivos, modernos e desenvolvidos de acordo com a identidade e as necessidades de cada negócio.",
-    features: ["Design exclusivo e responsivo", "Integração com WhatsApp e formulários", "Domínio e hospedagem", "SEO básico"],
-    icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-14 5 2 2-2 2m5 0h4"/>'
-  },
-  {
-    title: "Visibilidade no Google",
-    summary: "Ajudamos sua empresa a construir uma presença mais completa nas buscas locais e no Google Maps.",
-    features: ["Perfil da Empresa no Google", "Google Maps", "Google Search Console", "Otimização para buscas locais"],
-    icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>'
-  },
-  {
-    title: "Identidade digital",
-    summary: "Construímos uma comunicação visual coerente, profissional e alinhada à essência do seu negócio.",
-    features: ["Paleta de cores", "Tipografia", "Identidade visual", "E-mail profissional"],
-    icon: '<path d="m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5"/>'
-  },
-  {
-    title: "Manutenção e suporte",
-    summary: "Cuidamos da estrutura digital da sua empresa para mantê-la segura, funcional e atualizada.",
-    features: ["Backups e atualizações", "Monitoramento", "Relatórios", "Correções técnicas"],
-    icon: '<path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/>'
-  }
-];
-
 const dialog = document.querySelector("#info");
 const dialogTitle = document.querySelector("#dialog-title");
 const dialogCopy = document.querySelector("#dialog-copy");
@@ -56,28 +29,6 @@ function showInfo(trigger, title, copy, features = []) {
   dialogCta.href = whatsappLink("Olá, PILAR! Gostaria de saber mais sobre " + title.toLowerCase() + ".");
   dialog.showModal();
 }
-
-const serviceGrid = document.querySelector("#service-grid");
-const footerServices = document.querySelector("#footer-services");
-
-services.forEach((service, index) => {
-  const card = document.createElement("article");
-  card.id = "servico-" + (index + 1);
-  card.className = "service-card";
-  card.innerHTML = '<div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
-    service.icon + '</svg></div><h3></h3><p></p><button type="button">Saiba mais <span aria-hidden="true">→</span></button>';
-  card.querySelector("h3").textContent = service.title;
-  card.querySelector("p").textContent = service.summary;
-  const button = card.querySelector("button");
-  button.setAttribute("aria-label", "Saiba mais sobre " + service.title.toLowerCase());
-  button.addEventListener("click", () => showInfo(button, service.title, service.summary, service.features));
-  serviceGrid.append(card);
-
-  const footerLink = document.createElement("a");
-  footerLink.href = "#" + card.id;
-  footerLink.textContent = service.title;
-  footerServices.append(footerLink);
-});
 
 const legal = {
   privacy: ["Política de Privacidade", "A política definitiva será disponibilizada antes do lançamento. Ao escolher o WhatsApp, você abre uma conversa diretamente no aplicativo."],
@@ -262,3 +213,15 @@ new IntersectionObserver(([entry]) => {
 }).observe(localVideo);
 document.addEventListener("visibilitychange", syncLocalVideo);
 reducedMotion.addEventListener("change", syncLocalVideo);
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const portfolioObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add("entered");
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll(".portfolio-card").forEach((card) => portfolioObserver.observe(card));
+}
