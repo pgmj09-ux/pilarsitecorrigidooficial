@@ -1,6 +1,10 @@
 name: Publicar Pilar na Hostinger
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pilar/**'
 
 permissions:
   contents: read
